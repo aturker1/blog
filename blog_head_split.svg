@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif">
+  <text x="360" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">One head (head_dim=256) split across two visit() calls</text>
+
+  <!-- the full head as a row of 256 cells, split in the middle -->
+  <text x="40" y="92" font-size="12" font-weight="600" fill="#64748b">cols</text>
+  <text x="80" y="92" font-size="11" fill="#64748b">0</text>
+  <text x="200" y="92" text-anchor="middle" font-size="11" fill="#64748b">127</text>
+  <text x="220" y="92" font-size="11" fill="#64748b">128</text>
+  <text x="345" y="92" text-anchor="middle" font-size="11" fill="#64748b">255</text>
+
+  <!-- Fragment 0: cols 0-127 -->
+  <rect x="80" y="100" width="140" height="56" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="150" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">Fragment 0</text>
+  <text x="150" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#16a34a">128 elements</text>
+
+  <!-- Fragment 1: cols 128-255 -->
+  <rect x="220" y="100" width="140" height="56" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="290" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">Fragment 1</text>
+  <text x="290" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="#2563eb">128 elements</text>
+
+  <!-- bracket over the whole thing: one head -->
+  <line x1="80" y1="80" x2="360" y2="80" stroke="#0f172a" stroke-width="2"/>
+  <line x1="80" y1="75" x2="80" y2="85" stroke="#0f172a" stroke-width="2"/>
+  <line x1="360" y1="75" x2="360" y2="85" stroke="#0f172a" stroke-width="2"/>
+  <text x="220" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">one head (256)</text>
+
+  <!-- visit() labels below -->
+  <line x1="150" y1="156" x2="150" y2="186" stroke="#16a34a" stroke-width="2"/>
+  <text x="150" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#16a34a">visit() #1</text>
+  <text x="150" y="222" text-anchor="middle" font-size="11" fill="#059669">sees only this half</text>
+
+  <line x1="290" y1="156" x2="290" y2="186" stroke="#1e40af" stroke-width="2"/>
+  <text x="290" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">visit() #2</text>
+  <text x="290" y="222" text-anchor="middle" font-size="11" fill="#1e40af">sees only this half</text>
+
+  <defs>
+    <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- right note: rstd needs both -->
+  <rect x="430" y="100" width="250" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="555" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">rstd needs both halves</text>
+  <text x="555" y="144" text-anchor="middle" font-size="11" fill="#b91c1c">but visit() #1 is done by #2</text>
+
+  <!-- arrows from the whole head (between fragments) to note -->
+  <line x1="360" y1="128" x2="425" y2="128" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+  <text x="555" y="222" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">no single call sees the whole head</text>
+</svg>
